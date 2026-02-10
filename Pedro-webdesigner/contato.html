@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Rocha | Construção de Quadras</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0e1630, #05070f 70%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 24px;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: rgba(11,14,18,0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fff;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .logo h1 {
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      opacity: 0.8;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 920px;
+      background: linear-gradient(180deg, #2b136b, #0b1022 45%, #0b1022);
+      border-radius: 28px;
+      box-shadow: 0 40px 120px rgba(0,0,0,.55);
+      padding: 48px;
+      margin-top: 110px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #222 url("assets/perfil.jpeg") center/cover;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.05);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .role {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7b4cff, #9f6bff);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .contacts {
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+      font-size: 14px;
+      opacity: .85;
+      flex-wrap: wrap;
+    }
+
+    /* CTA */
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .cta-whatsapp {
+      background: linear-gradient(135deg, #25D366, #1ebe5d);
+    }
+
+    .cta-email {
+      background: linear-gradient(135deg, #4c7bff, #6a8bff);
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      margin-top: 40px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 14px;
+      opacity: .75;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      background: rgba(255,255,255,.08);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    /* FORM EMAIL */
+    .email-form {
+      margin-top: 40px;
+      padding: 24px;
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+    }
+
+    .email-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .email-form input,
+    .email-form textarea {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .email-form button {
+      background: linear-gradient(135deg, #4c7bff, #6a8bff);
+      color: #fff;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0 24px;
+      }
+
+      nav ul {
+        gap: 18px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">PR</div>
+      <h1>PEDRO ROCHA</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="obras.html">Obras realizadas</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="card">
+
+    <div class="header">
+      <div class="avatar"></div>
+      <h1>Pedro Rocha</h1>
+      <div class="role">Construção e Quadras Esportivas</div>
+
+      <div class="contacts">
+        <span>📧 pedro_c.rocha@hotmail.com</span>
+        <span>📞 (11) 98538-6735</span>
+        <span>📍 São Paulo - SP</span>
+      </div>
+
+      <div class="cta-buttons">
+        <a
+          href="https://wa.me/5511985386735"
+          target="_blank"
+          class="cta-btn cta-whatsapp"
+        >
+          📲 WhatsApp
+        </a>
+
+        <a href="#email" class="cta-btn cta-email">
+          📧 Enviar E-mail
+        </a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div>
+        <h2>Sobre</h2>
+        <p>
+          Trabalho há mais de 20 anos no ramo de construção, reforma, pintura e
+          manutenção de quadras esportivas, sempre buscando qualidade e
+          satisfação total do cliente.
+        </p>
+      </div>
+
+      <div>
+        <h2>Serviços</h2>
+        <div class="tags">
+          <span class="tag">Construção de quadras</span>
+          <span class="tag">Reforma</span>
+          <span class="tag">Pintura</span>
+          <span class="tag">Manutenção</span>
+          <span class="tag">Saibro</span>
+          <span class="tag">Asfalto</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM EMAIL -->
+    <div class="email-form" id="email">
+      <h2>Contato por E-mail</h2>
+
+      <form
+        action="mailto:pedro_c.rocha@hotmail.com"
+        method="post"
+        enctype="text/plain"
+      >
+        <input type="text" name="Nome" placeholder="Seu nome" required />
+        <input type="email" name="Email" placeholder="Seu e-mail" required />
+        <textarea
+          name="Mensagem"
+          rows="4"
+          placeholder="Sua mensagem"
+          required
+        ></textarea>
+
+        <button type="submit">Enviar E-mail</button>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>

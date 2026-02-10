@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5, user-scalable=yes">
+  <meta name="description" content="Pedro Designer - Web Designer e Frontend Developer especializado em criar experiências visuais incríveis. Conheça meu portfólio e trabalhos realizados.">
+  <meta name="keywords" content="Web Design, Frontend, UI/UX, Design Web, Desenvolvedor, Portugal">
+  <meta name="author" content="Pedro Designer">
+  <meta property="og:title" content="Pedro Designer - Web Designer & Frontend Developer">
+  <meta property="og:description" content="Crio experiências visuais incríveis para sua marca. Conheça meu portfólio.">
+  <meta property="og:image" content="https://via.placeholder.com/1200x630">
+  <meta property="og:url" content="https://seusite.com">
+  <title>Pedro Designer - Web Designer & Frontend Developer</title>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+  /* ================= Hero Branco + Slider ================= */
+  .hero {
+    background: #fff;
+    color: #111;
+    padding: 40px 0 20px 0;
+    position: relative;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), #111);
+    pointer-events: none;
+  }
+
+  .hero > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: #111;
+    font-weight: bold;
+  }
+
+  /* ================= Slider ================= */
+  .trending-slider {
+    padding: 40px 0;
+  }
+
+  .trending-slider .swiper-slide {
+    width: 240px;
+    height: 420px;
+  }
+
+  .trending-slider .swiper-slide img {
+    width: 100%;
+    border-radius: 15px;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .trending-slider .slide-label {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #111;
+    text-align: center;
+  }
+
+  /* ================= Cards Pretos ================= */
+  .cards-section {
+    padding: 50px 0;
+    background: #111;
+    text-align: center;
+  }
+
+  .cards-section .container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .cards-section .card {
+    background: #222;
+    border-radius: 20px;
+    padding: 20px;
+    width: 280px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cards-section .card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+
+  .cards-section .card-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  .cards-section .card-desc {
+    font-size: 14px;
+    color: #ccc;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .cards-section .card span {
+    background: #ff4c60;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    transition: background 0.3s;
+  }
+
+  .cards-section .card span:hover {
+    background: #e03b50;
+  }
+
+  .cards-section .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    header nav {
+      display: block !important;
+      position: static !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    header nav ul {
+      display: flex !important;
+      width: 100%;
+    }
+
+    nav ul {
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 6px;
+    }
+
+    .trending-slider {
+      padding: 30px 0;
+    }
+
+    .trending-slider .swiper-slide {
+      width: 200px;
+      height: 360px;
+    }
+
+    .trending-slider .slide-label {
+      font-size: 12px;
+    }
+
+    .cards-section .container {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cards-section .card {
+      width: 90%;
+      max-width: 320px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: 30px 0 10px 0;
+    }
+
+    header {
+      padding: 0 16px;
+    }
+
+    .trending-slider .swiper-slide {
+      width: 170px;
+      height: 320px;
+    }
+
+    .cards-section {
+      padding: 40px 0;
+    }
+
+    .cards-section .card {
+      width: 92%;
+    }
+  }
+
+  /* Footer */
+  .footer {
+    background: #111;
+    color: #fff;
+    padding: 30px 20px;
+  }
+
+  .footer a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================= Hero Branco com Slider ================= -->
+  <section class="hero">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">PR</div>
+        <h1>PEDRO ROCHA</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="obras.html">Obras realizadas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Slider dentro do hero (parte branca) -->
+    <section id="trending">
+      <div class="swiper trending-slider">
+        <div class="swiper-wrapper">
+
+          <!-- Construção de Quadras -->
+          <div class="swiper-slide">
+            <img src="https://www.mgonzales.com.br/assets/img/site/galeria/poli-grandes/poli26.jpg" alt="Construção de Quadras">
+            <p class="slide-label">Construção de Quadras</p>
+          </div>
+          
+          <!-- Manutenção de Quadras -->
+          <div class="swiper-slide">
+            <img src="https://fibersals.com.br/wp-content/uploads/2016/12/xmanutencao-de-quadras-poliesportivas-piso-1024x640.jpg.pagespeed.ic.Mrui4d8T1H.jpg" alt="Manutenção de Quadras">
+            <p class="slide-label">Manutenção de Quadras</p>
+          </div>
+          
+          <!-- Reforma de Quadras -->
+          <div class="swiper-slide">
+            <img src="https://playquadras.com.br/wp-content/uploads/2022/10/4013a48b49c44378efe2301aca9d30d3-scaled.jpg" alt="Reforma de Quadras">
+            <p class="slide-label">Reforma de Quadras</p>
+          </div>
+          
+          <!-- Serviço Premium -->
+          <div class="swiper-slide">
+            <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=400&q=80" alt="Serviço Premium">
+            <p class="slide-label">Serviço Premium</p>
+          </div>
+          
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= Cards Pretos ================= -->
+  <section class="cards-section">
+    <div class="container">
+      <div class="card">
+        <img src="https://playquadras.com.br/wp-content/uploads/2022/10/da6ea1b7ad1d44f480ad07e0dd56316b-scaled.jpg" alt="Quadra nivelada">
+        <div class="card-title">Quadra nivelada</div>
+        <div class="card-desc">🏆 Benefícios da manutenção</div>
+        <div class="card-desc">✔️ Mais segurança</div>
+        <div class="card-desc">✔️ Melhor jogo</div>
+        <div class="card-desc">✔️ Menos desgaste</div>
+      </div>
+      <div class="card">
+        <img src="http://www.ramosquadras.com.br/images/ACABAMENTO02.jpg" alt="Jogador em ação">
+        <div class="card-title">Jogador em ação</div>
+        <div class="card-desc">💧 Evite problemas com drenagem</div>
+        <div class="card-desc">✔️ Menos poças</div>
+        <div class="card-desc">✔️ Saída da água</div>
+        <div class="card-desc">✔️ Quadra utilizável mais rápido</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts Swiper e Animações -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script>
+    var swiper = new Swiper(".trending-slider", {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      loop: true,
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+      },
+      slidesPerView: 1.6,
+      spaceBetween: 15,
+      coverflowEffect: {
+        rotate: 0,
+        stretch: 0,
+        depth: 100,
+        modifier: 2.5,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        320: { slidesPerView: 1.2, spaceBetween: 12 },
+        480: { slidesPerView: 1.4, spaceBetween: 14 },
+        768: { slidesPerView: 1.7, spaceBetween: 15 },
+        1024: { slidesPerView: 2.2, spaceBetween: 15 }
+      }
+    });
+  </script>
+
+  <script src="js/animations.js"></script>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>PEDRO ROCHA</h3>
+        <p>Especialista em construção, manutenção e reforma de quadras esportivas.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="obras.html">Obras Realizadas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Redes Sociais</h4>
+        <div class="social-footer">
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PEDRO ROCHA</p>
+    </div>
+  </footer>
+
+</body>
+</html>
